@@ -1,7 +1,5 @@
 # Advanced FASTA Sequence Analyzer
-
 A Python-based bioinformatics tool for analysing DNA sequences stored in FASTA format.
-
 ## Project Overview
 
 The Advanced FASTA Sequence Analyzer is a command-line application developed using Python to perform fundamental DNA sequence analysis.

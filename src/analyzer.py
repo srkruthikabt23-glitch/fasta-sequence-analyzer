@@ -1,17 +1,35 @@
 def read_fasta(file_path):
-    """Read a FASTA file and return its DNA sequence."""
+    """Read a FASTA file and return multiple DNA sequences with their headers."""
 
-    sequence = ""
+    sequences = []
+    header = None
+    sequence_parts = []
 
     with open(file_path, "r") as file:
         for line in file:
             line = line.strip()
 
-            if not line.startswith(">"):
-                sequence += line.upper()
+            if not line:
+                continue
 
-    return sequence
+            if line.startswith(">"):
 
+                if header is not None:
+                    sequences.append((header, "".join(sequence_parts)))
+
+                header = line[1:].strip()
+                sequence_parts = []
+
+            else:
+                if header is None:
+                    header = "Sequence_1"
+
+                sequence_parts.append(line.upper())
+
+    if header is not None:
+        sequences.append((header, "".join(sequence_parts)))
+
+    return sequences
 
 def calculate_length(sequence):
     """Calculate the total length of a DNA sequence."""
